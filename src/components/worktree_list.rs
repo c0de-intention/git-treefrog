@@ -46,7 +46,7 @@ impl WorktreeList {
     fn run_editor(&self, path: &str) -> color_eyre::Result<()> {
         stdout().execute(LeaveAlternateScreen)?;
         disable_raw_mode()?;
-        //TODO: should call EDITOR
+        //TODO: should call configured editor or fallback to $EDITOR
         Command::new("zed").arg(path).status()?;
         Ok(())
     }
