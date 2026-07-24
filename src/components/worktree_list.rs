@@ -51,7 +51,7 @@ impl WorktreeList {
         Ok(())
     }
 
-    fn update_repos(&mut self, path: Option<PathBuf>) -> color_eyre::Result<()> {
+    fn update_repos(&mut self, _path: Option<PathBuf>) -> color_eyre::Result<()> {
         let worktrees = self
             .repo
             .get_worktrees()
