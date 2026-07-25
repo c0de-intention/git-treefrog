@@ -32,25 +32,6 @@ pub enum Mode {
     Home,
 }
 
-// impl App {
-//     fn default() -> color_eyre::Result<Self> {
-//         let (action_tx, action_rx) = mpsc::unbounded_channel();
-//         Ok(Self {
-//             path: None,
-//             tick_rate: 4.0,
-//             frame_rate: 60.0,
-//             components: vec![Box::new(WorktreeList::new(None)?)],
-//             should_quit: false,
-//             should_suspend: false,
-//             config: Config::default(),
-//             mode: Mode::Home,
-//             last_tick_key_events: Vec::new(),
-//             action_tx,
-//             action_rx,
-//         })
-//     }
-// }
-
 impl App {
     pub fn new(tick_rate: f64, frame_rate: f64, path: Option<PathBuf>) -> color_eyre::Result<Self> {
         let (action_tx, action_rx) = mpsc::unbounded_channel();
