@@ -1,4 +1,7 @@
 {
+  "config":{
+   "global_worktree_path": "~/worktrees"
+  },
   "keybindings": {
     "Home": {
       "<q>": "Quit", // Quit the application
