@@ -5,7 +5,7 @@ use std::{collections::HashMap, env, path::PathBuf, sync::LazyLock};
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use directories::ProjectDirs;
 use ratatui::style::{Color, Modifier, Style};
-use serde::{Deserialize, de::Deserializer};
+use serde::{Deserialize, Serialize, de::Deserializer};
 use tracing::error;
 
 use crate::{action::Action, app::Mode};
@@ -28,6 +28,8 @@ pub struct Config {
     pub keybindings: KeyBindings,
     #[serde(default)]
     pub styles: Styles,
+    #[serde(default)]
+    pub general: GeneralConfig,
 }
 
 pub static PROJECT_NAME: LazyLock<String> =
@@ -114,12 +116,28 @@ pub fn get_config_dir() -> PathBuf {
     }
 }
 
+pub fn get_config_path() -> PathBuf {
+    if let Some(s) = CONFIG_FOLDER.clone() {
+        s
+    } else if let Some(proj_dirs) = project_directory() {
+        proj_dirs.config_local_dir().to_path_buf()
+    } else {
+        PathBuf::from(".").join(".config")
+    }
+}
+
 fn project_directory() -> Option<ProjectDirs> {
-    ProjectDirs::from("com", "kdheepak", env!("CARGO_PKG_NAME"))
+    ProjectDirs::from("com", "dev-utils", env!("CARGO_PKG_NAME"))
 }
 
 #[derive(Clone, Debug, Default)]
 pub struct KeyBindings(pub HashMap<Mode, HashMap<Vec<KeyEvent>, Action>>);
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct GeneralConfig {
+    #[serde(default)]
+    pub global_worktree_path: PathBuf,
+}
 
 impl<'de> Deserialize<'de> for KeyBindings {
     fn deserialize<D>(deserializer: D) -> color_eyre::Result<Self, D::Error>
